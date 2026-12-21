@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sharleen 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #160822, #542477, #a66bd4);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.content {
+    max-width: 650px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: clamp(38px, 9vw, 65px);
+    margin-bottom: 20px;
+    color: #f5d7ff;
+}
+
+h2 {
+    color: #f5d7ff;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #f2c8ff;
+    color: #42135d;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 8px;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: white;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1.2s infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#surprise {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    animation: appear 1s ease;
+}
+
+#loveLetter {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    line-height: 1.8;
+}
+
+.birthday,
+.dance-section,
+.memory-section,
+.her-gallery,
+.dance-video,
+.final-surprise,
+.music-section {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+}
+
+#countdown {
+    font-size: 23px;
+    font-weight: bold;
+    color: #f5d7ff;
+    margin: 20px 0;
+}
+
+.dancer {
+    font-size: 75px;
+    margin: 20px;
+    animation: dance 1s infinite alternate;
+}
+
+@keyframes dance {
+    from {
+        transform: rotate(-15deg) scale(1);
+    }
+    to {
+        transform: rotate(15deg) scale(1.15);
+    }
+}
+
+#danceMessage {
+    margin-top: 20px;
+    color: #f5d7ff;
+    font-weight: bold;
+}
+
+.memory-section img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    margin: 20px auto;
+    display: block;
+    border: 4px solid #eacbff;
+    box-shadow: 0 0 25px rgba(220,170,255,0.4);
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid #eacbff;
+}
+
+.photo-grid img:first-child {
+    grid-column: span 2;
+    height: 280px;
+}
+
+.dance-video video {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 15px;
+    margin: 20px auto;
+    display: block;
+}
+
+.music-heart {
+    font-size: 55px;
+    margin: 15px;
+    animation: beat 1.2s infinite;
+}
+
+.music-section audio {
+    width: 100%;
+    max-width: 450px;
+    margin: 15px 0;
+}
+
+#musicStatus {
+    color: #f5d7ff;
+    font-weight: bold;
+    min-height: 28px;
+}
+
+#finalMessageText {
+    display: none;
+    margin-top: 25px;
+    animation: appear 1.5s ease;
+}
+
+footer {
+    margin-top: 40px;
+    color: #eacbff;
+    font-size: 14px;
+}
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp 8s linear forwards;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0.8;
+    }
+}
+
+@media (max-width: 500px) {
+    p {
+        font-size: 17px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-grid img:first-child {
+        grid-column: auto;
+        height: 240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-hearts"></div>
+
+<div class="container">
+<div class="content">
+
+    <div class="heart">💜</div>
+
+    <h1>Hey Sharleen!</h1>
+
+    <p>
+        I made something special for you.
+        It may be just a little website,
+        but every word comes from my heart.
+    </p>
+
+    <p>
+        You have brought a beautiful feeling
+        into my life, and I'm grateful
+        that our story has begun.
+    </p>
+
+    <button onclick="showSurprise()">
+        Open Your Little Surprise 💌
+    </button>
+<div id="surprise">
+    <h2>My Beautiful Sharleen ❤️</h2>
+
+    <p>
+        I don't need a thousand reasons to smile.
+        Sometimes, just thinking about you is enough.
+    </p>
+
+    <p>
+        I love your beautiful energy, your dancing,
+        your smile and everything that makes you YOU.
+    </p>
+
+    <p>
+        Our journey is just beginning,
+        and I hope we create beautiful memories together.
+    </p>
+
+    <h2>I'm happy it's you, Sharleen. 💜</h2>
+</div>
+    <br><br>
+
+    <button onclick="showLetter()">
+        Read My Heart 💜
+    </button>
+
+<div id="loveLetter">
+    <h2>My Dearest Sharleen 💜</h2>
+
+    <p id="letterText">
+        My Sweet Sharleen, My Favourite Human 💜🥹
+
+        Where do I even begin, you troublemaker? 😂❤️
+
+        I honestly don't know how you managed to sneak into my heart
+        and make yourself so comfortable, but here you are,
+        and I don't think I want you to leave. 🥹
+
+        You have this beautiful way of making me smile.
+        Sometimes I catch myself thinking about you for no reason,
+        then I start smiling like a fool. It's your fault! 😂💜
+
+        I want you to know that you're special to me.
+        Your energy, your laughter, your dancing and everything
+        that makes you YOU.
+
+        I wish you could borrow my eyes for one minute
+        and see how beautiful you look through them. 😍
+
+        Our story is still young, and we have so much to discover.
+        I want to laugh with you, support you, annoy you just enough
+        to make you laugh, and celebrate your victories.
+
+        I don't promise to be perfect because I can be crazy sometimes.
+        😂 But I promise to keep trying to make you feel appreciated,
+        valued and loved.
+
+        Keep dancing, keep shining and keep being my beautiful girl. 💃❤️
+
+        If I had to choose between a thousand ordinary days
+        and one beautiful moment with you, I'd choose that moment
+        with you.
+
+        I'M HAPPY IT'S YOU, MY SHARLEEN. ❤️
+
+        Your Peter. 🥹💜
+
+        P.S. If you're smiling right now, mission accomplished.
+        If you're blushing, even better! 😂😘💜
+    </p>
+</div>
+    <div class="birthday">
+        <h2>🎂 A Special Day for Sharleen 💜</h2>
+
+        <p>Counting down to your beautiful day!</p>
+
+        <div id="countdown">
+            Loading countdown...
+        </div>
+
+        <p>June 26 — Your special day! ❤️</p>
+    </div>
+
+    <div class="dance-section">
+        <h2>💃 Dance, My Beautiful Girl!</h2>
+
+        <div class="dancer">💃</div>
+
+        <p>
+            Every time you dance, I hope you remember
+            that you deserve every reason to smile.
+            Never stop being the beautiful,
+            energetic girl that you are. 💜
+        </p>
+
+        <button onclick="danceSurprise()">
+            A Little Message for You ❤️
+        </button>
+
+        <p id="danceMessage"></p>
+    </div>
+
+    <div class="memory-section">
+        <h2>📸 One Special Memory</h2>
+
+        <p>
+            One picture, countless feelings.
+            Our story is just beginning. 💜
+        </p>
+
+        <img src="images/ourmoment.jpeg"
+             alt="Our special moment together">
+
+        <p>
+            I hope we create many more beautiful
+            memories together, Sharleen. ❤️
+        </p>
+    </div>
+
+    <div class="her-gallery">
+        <h2>🌹 The Beautiful Sharleen</h2>
+
+        <p>
+            Every picture tells a story,
+            and every smile makes my world brighter. 💜
+        </p>
+
+        <div class="photo-grid">
+            <img src="images/sharleen1.jpeg" alt="Sharleen">
+            <img src="images/sharleen2.jpeg" alt="Sharleen">
+            <img src="images/sharleen3.jpeg" alt="Sharleen">
+        </div>
+
+        <p>
+            Never forget how beautiful and special you are. ❤️
+        </p>
+    </div>
+
+    <div class="dance-video">
+        <h2>💃 My Favourite Dancer</h2>
+
+        <p>
+            Every move, every smile, every moment...
+            You make dancing look magical. 💜
+        </p>
+
+        <video controls playsinline preload="metadata">
+            <source src="images/sharleen-dancing.mp4"
+                    type="video/mp4">
+            Your browser does not support video.
+        </video>
+
+        <p>Keep dancing, beautiful girl. ❤️</p>
+    </div>
+
+    <div class="final-surprise">
+        <h2>One Last Thing, Sharleen... 💜</h2>
+
+        <p>I have something special to tell you.</p>
+
+        <button onclick="finalMessage()">
+            Open My Heart ❤️
+        </button>
+
+
+<div id="finalMessageText">
+
+    <h2>To The Girl Who Has Stolen My Heart, Sharleen 💜🥹</h2>
+
+    <p>My Sweet Sharleen, ❤️</p>
+
+    <p>
+        First of all, before you continue reading, I need you
+        to sit comfortably, put that beautiful smile on your face
+        and prepare yourself. 😂 Because your favourite person
+        has something to say, and unfortunately for you,
+        there is no skip button! 😂❤️
+    </p>
+
+    <p>
+        Sometimes I sit quietly and think about how lucky I am
+        to have met you. It's funny how life works. You can be
+        living your normal life, minding your own business,
+        and then someone comes along and suddenly makes
+        ordinary days feel a little more beautiful.
+    </p>
+
+    <p>
+        That's what you have become to me, Sharleen.
+        A beautiful part of my days, a reason to smile randomly,
+        and someone whose happiness genuinely matters to me.
+    </p>
+
+    <p>
+        I don't think you fully understand the effect you have
+        on me. 😂 Sometimes I see your message and immediately
+        start smiling at my phone like a man who has just received
+        the best news of his entire life. Someone might even
+        think I've won the lottery. But no, it's just you. ❤️
+    </p>
+
+    <p>
+        And honestly, if smiling because of you was a crime,
+        I would probably be serving a lifetime sentence.
+        No lawyer, no appeal, and definitely no regrets! 😂💜
+    </p>
+
+    <h2>Do You Know How Special You Are? 🥹</h2>
+
+    <p>
+        I wish you could borrow my eyes for just five minutes.
+        Not because I want you to see the world, but because
+        I want you to see yourself the way I see you.
+    </p>
+
+    <p>
+        I want you to see the beauty in your smile,
+        the sweetness in your personality, the energy
+        you bring into a room and the little things
+        that make you completely different from everyone else.
+    </p>
+
+    <p>
+        I love that you dance. I love that you have your own
+        personality, your own way of doing things and your own
+        little ways of making moments memorable.
+        Please never stop dancing, beautiful girl.
+        Even if you dance like nobody is watching,
+        just know that I am somewhere cheering for you. 😂💃❤️
+    </p>
+
+    <p>
+        And if you ever forget how beautiful you are,
+        please remember that there is one person who would
+        happily remind you a thousand times.
+        Yes, unfortunately, that person is me.
+        You cannot unsubscribe! 😂😘
+    </p>
+
+    <h2>About This Little Journey Of Ours... ❤️</h2>
+
+    <p>
+        I know our story is still young. We haven't experienced
+        everything together, and there are still so many things
+        we are going to learn about each other.
+    </p>
+
+    <p>
+        We still have memories to create, places to discover,
+        jokes that will probably make no sense to other people,
+        random conversations that last longer than expected,
+        and moments that one day we will look back on
+        and smile about.
+    </p>
+
+    <p>
+        I don't want us to rush through life trying to create
+        a perfect relationship. I would rather we build
+        something genuine, one day at a time.
+    </p>
+
+    <p>
+        I want to know what makes you happy, what makes you sad,
+        what scares you, what inspires you and what dreams
+        you secretly hope to achieve.
+    </p>
+
+    <p>
+        I want to celebrate your little victories as much
+        as your big ones. I want to encourage you when things
+        get difficult and remind you that you are capable
+        of achieving beautiful things.
+    </p>
+
+    <p>
+        And when we disagree, I hope we can talk, listen,
+        understand and remember that we are two people
+        learning how to love each other better.
+    </p>
+
+    <h2>A Small Warning About Me... 😂</h2>
+
+    <p>
+        Sharleen, I need to be honest about something.
+        I am not a perfect human being. Sometimes I can be
+        silly, sometimes stubborn, sometimes annoying,
+        and sometimes I will make jokes at the wrong moment.
+        😂 Please consider this your official warning!
+    </p>
+
+    <p>
+        I might steal your attention when you are busy,
+        ask for a hug when you least expect it,
+        or randomly tell you how beautiful you are
+        when you are simply doing nothing.
+    </p>
+
+    <p>
+        But underneath all those jokes, I want you to know
+        that I genuinely care about you.
+    </p>
+
+    <p>
+        I don't want to be someone who only makes you smile
+        when everything is going well. I want to be someone
+        who treats you with kindness even on difficult days.
+        Someone who respects your feelings, appreciates
+        your presence and never makes you feel that
+        your emotions don't matter.
+    </p>
+
+    <p>
+        You deserve to feel valued, respected, supported
+        and appreciated. Not just through beautiful words
+        on a screen, but through actions too.
+    </p>
+
+    <h2>If I Could Give You Anything... 🥹</h2>
+
+    <p>
+        I would give you the ability to see how amazing
+        you are whenever you doubt yourself.
+    </p>
+
+    <p>
+        I would give you endless reasons to smile,
+        courage whenever you feel afraid,
+        peace whenever life becomes overwhelming,
+        and confidence to chase every dream in your heart.
+    </p>
+
+    <p>
+        I would remind you that you don't have to be perfect
+        to be loved, that you don't have to hide your emotions,
+        and that you deserve happiness without having to
+        pretend to be someone else.
+    </p>
+
+    <p>
+        And if I could add one silly gift to that list,
+        I would give you unlimited hugs from me.
+        Although I suspect you might need to apply
+        for an extension because I can be very demanding
+        when it comes to hugs! 😂🤗
+    </p>
+
+    <h2>My Favourite Part Of This Story... 💜</h2>
+
+    <p>
+        It's not the website, the pictures, the music
+        or even these long paragraphs.
+    </p>
+
+    <p>
+        It's the fact that I have someone special
+        I wanted to create all this for.
+    </p>
+
+    <p>
+        I wanted to make something that could put a smile
+        on your face even when I'm not physically beside you.
+        Something you could open, read and remember that
+        someone appreciates having you in their life.
+    </p>
+
+    <p>
+        Maybe one day we will look back at this little website
+        and laugh at how dramatic Peter was being.
+        😂 But I hope we will also remember the beautiful
+        feeling behind it.
+    </p>
+
+    <p>
+        I may not know exactly what tomorrow holds,
+        but I know that today I am grateful for you.
+        I am grateful for the conversations, the laughter,
+        the little moments and the opportunity to be part
+        of your life.
+    </p>
+
+    <h2>So, My Beautiful Sharleen... ❤️</h2>
+
+    <p>
+        Never stop being yourself.
+        Never stop dreaming.
+        Never stop dancing.
+        Never allow anyone to make you feel less beautiful
+        or less worthy than you are.
+    </p>
+
+    <p>
+        When you are happy, I hope you enjoy every second.
+        When you are sad, I hope you find comfort.
+        When you are chasing your dreams, I hope you remember
+        that you have so much potential.
+    </p>
+
+    <p>
+        And whenever you look at this website,
+        I hope you remember that it was made with a smile,
+        a little craziness, lots of affection
+        and one very happy boy thinking about you.
+        😂❤️
+    </p>
+
+    <p>
+        Thank you for being Sharleen.
+        Thank you for being you.
+        And thank you for becoming such a beautiful
+        part of my story.
+    </p>
+
+    <h2>I'M REALLY HAPPY IT'S YOU. 🥹💜</h2>
+
+    <p>
+        Not because you're perfect,
+        but because you're you.
+    </p>
+
+    <p>
+        With all my love, affection and a little
+        unlimited supply of nonsense,
+    </p>
+
+    <h2>Your Peter ❤️</h2>
+
+    <p>
+        P.S. You have officially reached the end.
+        Congratulations! 😂👏
+    </p>
+
+    <p>
+        Your reward is one very long hug,
+        unlimited compliments and a lifetime supply
+        of my terrible jokes.
+    </p>
+
+    <p>
+        P.P.S. I hope you smiled while reading this.
+        Because making you smile is one of my favourite things. 💜😘
+    </p>
+
+</div>
+    </div>
+
+    <div class="music-section">
+        <h2>🎶 A Song for My Sharleen</h2>
+
+        <p>Sweeting My Mind — Crim Soft</p>
+
+        <div class="music-heart">💜</div>
+
+        <audio id="mySong" controls preload="metadata">
+            <source src="music/sweeting-my-mind.mpeg"
+                    type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <br>
+
+        <button onclick="testMusic()">
+            PLAY MY SONG 🎵
+        </button>
+
+        <p id="musicStatus"></p>
+
+        <p>
+            Every time you hear this song,
+            remember that someone is thinking about you. ❤️
+        </p>
+    </div>
+
+    <footer>
+        Made with love, especially for Sharleen 💜
+    </footer>
+
+</div>
+</div>
+
+<script>
+
+function danceSurprise() {
+    document.getElementById("danceMessage").innerHTML =
+        "Sharleen, keep dancing, keep smiling and keep being YOU! I love seeing you happy. 💜😘";
+}
+
+function showSurprise() {
+    const surprise = document.getElementById("surprise");
+
+    if (surprise) {
+        surprise.style.display = "block";
+    } else {
+        alert("The surprise section is missing. Please check the HTML.");
+    }
+}
+function showLetter() {
+    const letter = document.getElementById("loveLetter");
+    const text = document.getElementById("letterText");
+
+    letter.style.display = "block";
+
+    text.innerHTML = `
+        Sharleen, ❤️<br><br>
+        Sometimes life surprises us with someone
+        who brings a different kind of happiness.<br><br>
+
+        You are becoming that beautiful surprise in my life.<br><br>
+
+        I love your smile, your dancing,
+        your personality and the little things
+        that make you special.<br><br>
+
+        I know our story is still young,
+        but I hope we give it a beautiful future.<br><br>
+
+        Whenever you dance, smile or laugh,
+        I hope you never forget how special you are.<br><br>
+
+        With love,<br>
+        Your favourite person. 💜
+    `;
+}
+
+function finalMessage() {
+    document.getElementById("finalMessageText").style.display = "block";
+}
+
+function testMusic() {
+    const song = document.getElementById("mySong");
+    const status = document.getElementById("musicStatus");
+
+    song.play()
+        .then(() => {
+            status.textContent = "Your song is playing! 💜";
+        })
+        .catch(() => {
+            status.textContent =
+                "The song could not play. Check the music filename and folder.";
+        });
+}
+
+function updateCountdown() {
+    const now = new Date();
+
+    let birthday = new Date(now.getFullYear(), 5, 26);
+
+    if (now >= birthday) {
+        birthday = new Date(now.getFullYear() + 1, 5, 26);
+    }
+
+    const difference = birthday - now;
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `${days} Days : ${hours} Hours : ${minutes} Minutes : ${seconds} Seconds`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.innerHTML = "💜";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.querySelector(".floating-hearts").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
